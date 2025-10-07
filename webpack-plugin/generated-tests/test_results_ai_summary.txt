@@ -1,0 +1,62 @@
+# Test Results Comparison - Monaco Editor Webpack Plugin
+
+## Summary
+
+Both test runs show identical overall results with **38 failed tests and 53 passed tests** out of 91 total tests across 7 test files. The exit code was 1 (failure) in both cases.
+
+## Key Similarities
+
+### Test Statistics
+- **Total Tests**: 91
+- **Failed Tests**: 38 
+- **Passed Tests**: 53
+- **Test Files**: 7 (4 failed, 3 passed)
+
+### Main Categories of Failures
+
+#### 1. **Loader-utils Integration Issues** (Multiple failures)
+- `stringifyRequest` function is not available or not working correctly
+- Tests expecting `loaderUtils.stringifyRequest` to be a function are failing
+- Expected call arguments mismatch (getting `!!test-request` instead of `test-request`)
+
+#### 2. **Monaco Editor Path Resolution** (Multiple failures)
+- Cannot find module paths like `/path/to/monaco-editor/esm/metadata.js`
+- Custom monaco editor path validation failing
+- Absolute path handling issues
+
+#### 3. **Webpack Integration Problems** (Multiple failures)
+- "Cannot read properties of undefined (reading 'split')" errors
+- "Cannot read properties of undefined (reading 'tapAsync')" errors
+- "Cannot read properties of undefined (reading 'make')" errors
+- Compiler hooks and plugin integration issues
+
+#### 4. **Include Loader Functionality** (12 failures)
+- All related to `loaderUtils.stringifyRequest` not being a function
+- Query parameter handling, webpack module handling, and output format generation all affected
+
+## Key Differences
+
+### Performance
+- **First Run (143245)**: 3.94s duration (transform 933ms, collect 1.94s, tests 4.96s)
+- **Second Run (143344)**: 2.33s duration (transform 996ms, collect 1.80s, tests 1.88s)
+
+The second run was significantly faster, likely due to caching or system optimization.
+
+### Minor Timing Variations
+- Individual test execution times show slight variations between runs
+- Some tests that took longer in the first run completed faster in the second run
+
+## Root Cause Analysis
+
+The failures appear to stem from three main issues:
+
+1. **Missing or incompatible loader-utils dependency** - The `stringifyRequest` function is consistently undefined
+2. **Monaco editor metadata files not found** - Path resolution issues for monaco-editor module structure  
+3. **Webpack compiler mock setup problems** - Mock objects missing required properties like `hooks.make.tapAsync`
+
+## Recommendations
+
+1. **Fix loader-utils integration** - Ensure proper version compatibility and correct import/export of `stringifyRequest`
+2. **Mock monaco-editor metadata** - Create stub metadata.js files or improve path resolution logic  
+3. **Improve webpack compiler mocking** - Ensure mock objects have all required properties and methods
+4. **Update test dependencies** - Verify all package versions are compatible

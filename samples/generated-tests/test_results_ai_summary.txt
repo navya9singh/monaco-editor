@@ -1,0 +1,56 @@
+# Test Results Comparison Summary
+
+## Overall Metrics
+**Pre-upgrade (14:15:32)** vs **Post-upgrade (14:16:34)**
+
+| Metric | Pre-upgrade | Post-upgrade | Change |
+|--------|-------------|--------------|--------|
+| **Exit Code** | 1 (Failed) | 1 (Failed) | No change |
+| **Total Tests** | 39 | 39 | No change |
+| **Passed Tests** | 7 | 7 | No change |
+| **Failed Tests** | 32 | 32 | No change |
+| **Duration** | 3.55s | 2.03s | **Improved by 1.52s** |
+
+## Performance Analysis
+
+### Execution Time Breakdown
+| Phase | Pre-upgrade | Post-upgrade | Change |
+|-------|-------------|--------------|--------|
+| **Transform** | 886ms | 800ms | -86ms |
+| **Collect** | 1.18s | 1.26s | +80ms |
+| **Tests** | 515ms | 411ms | -104ms |
+| **Prepare** | 8.31s | 2.93s | **-5.38s** |
+
+**Key Performance Improvements:**
+- **Overall duration reduced by 43%** (3.55s → 2.03s)
+- **Prepare phase dramatically improved** by 65% (8.31s → 2.93s)
+- **Test execution faster** by 20% (515ms → 411ms)
+
+## Error Categories (Unchanged)
+
+### 1. Failed Suites (3 suites)
+- **Editor.spec.ts**: JSX syntax error (Expected ">" but found "/")
+- **generate-imports.spec.ts**: Module not found error
+- **userWorker.spec.ts**: Monaco-editor package resolution failure
+
+### 2. Failed Tests (32 tests)
+**Build Script Tests (6 failures):**
+- ESBuild configuration tests
+- Directory cleanup tests
+
+**Monaco Integration Tests (14 failures):**
+- Worker URL tests for various languages
+- Editor creation tests
+
+**Main Process Tests (10 failures):**
+- All Electron main.js module import failures
+
+## Test Results Pattern
+Both test runs show **identical failure patterns** with the same error types and counts:
+- Same syntax errors in JSX components
+- Same module resolution issues
+- Same Monaco environment configuration problems
+- Same missing file dependencies
+
+## Conclusion
+The upgrade resulted in **significant performance improvements** while maintaining identical test coverage and failure patterns. The dramatic reduction in preparation time suggests improved build/setup efficiency, making the test suite more developer-friendly despite the unchanged failure count.

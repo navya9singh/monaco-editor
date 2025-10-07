@@ -4,7 +4,8 @@
 		"start": "parcel ./src/index.html"
 	},
 	"devDependencies": {
-		"monaco-editor": "^0.32.0",
-		"parcel": "^2.2.1"
+		"monaco-editor": "^0.54.0",
+		"parcel": "^2.16.0",
+		"vitest": "^3.2.4"
 	}
 }

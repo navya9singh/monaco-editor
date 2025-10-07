@@ -1,0 +1,62 @@
+# Test Results Comparison
+
+## Summary
+Both test runs were executed on the same Monaco Editor project using Vitest v3.2.4. The tests show identical failure patterns with no improvement between the two runs.
+
+## Test Execution Details
+
+### First Run (14:17:56)
+- **Timestamp**: 2025-10-06T14:17:56.6263058-07:00
+- **Duration**: 1.85s
+- **Exit Code**: 1 (failure)
+
+### Second Run (14:18:19)
+- **Timestamp**: 2025-10-06T14:18:19.0274339-07:00
+- **Duration**: 903ms
+- **Exit Code**: 1 (failure)
+
+## Test Results Comparison
+
+### ✅ Passing Tests (Both Runs)
+- **should import worker URLs correctly** (12ms in both runs)
+- **should import monaco editor module correctly** (2ms in both runs)
+- **should set up MonacoEnvironment.getWorkerUrl correctly** (31ms → 13ms)
+
+### ❌ Failing Tests (Both Runs)
+
+#### 1. MonacoEnvironment.getWorkerUrl Access Errors (5 tests)
+All tests failing with the same error pattern:
+```
+TypeError: Cannot read properties of undefined (reading 'getWorkerUrl')
+```
+- should return correct worker URL for json label
+- should return correct worker URL for CSS-related labels
+- should return correct worker URL for HTML-related labels
+- should return correct worker URL for TypeScript-related labels
+- should return default editor worker URL for unrecognized labels
+
+#### 2. Mock Spy Assertion Failures (2 tests)
+Both tests failing with spy call expectation errors:
+- should create monaco editor with correct parameters
+- should handle missing container element gracefully
+
+## Performance Differences
+
+### Timing Improvements (Second Run)
+- **Overall duration**: 1.85s → 903ms (51% faster)
+- **Transform time**: 199ms → 220ms (slightly slower)
+- **Collect time**: 199ms → 238ms (slightly slower)
+- **Test execution**: 58ms → 43ms (faster)
+- **Prepare time**: 961ms → 173ms (82% faster)
+
+### Test-Specific Timings
+- "should set up MonacoEnvironment.getWorkerUrl correctly": 31ms → 13ms
+- "should return correct worker URL for CSS-related labels": 0ms → 1ms
+- "should handle missing container element gracefully": 1ms → 5ms
+
+## Key Observations
+
+1. **No Functional Changes**: Both runs produced identical test results with the same 7 failures and 3 passes
+2. **Performance Improvement**: The second run was significantly faster overall, primarily due to reduced preparation time
+3. **Consistent Error Patterns**: All failures are related to undefined MonacoEnvironment or mock spy expectations
+4. **Same Error Locations**: All failures occur at identical line numbers (97, 104, 114, 124, 133, 143, 158)

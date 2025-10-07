@@ -1,0 +1,12 @@
+{
+	"Command": "npm test",
+	"Timestamp": "2025-10-06T13:43:43.4554324-07:00",
+	"ExitCode": 0,
+	"Output": ["\u003E monaco-editor@0.54.0 test", "\u003E ts-node ./build/check-samples"],
+	"Error": [],
+	"Directory": "c:\\Users\\navyasingh\\source\\repos\\UpdaterTestRepos\\monaco-editor",
+	"AdditionalData": {
+		"Source": "Direct Process Execution",
+		"TestsPassedCompletely": true
+	}
+}

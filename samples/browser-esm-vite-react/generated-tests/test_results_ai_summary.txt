@@ -1,0 +1,59 @@
+# Test Results Comparison: Pre-upgrade vs Post-upgrade
+
+## Overview
+I've analyzed both test result files to provide a comprehensive comparison between the pre-upgrade (14:24:01) and post-upgrade (14:25:18) test runs.
+
+## Key Similarities
+Both test runs show identical results in terms of:
+- **Exit Code**: 1 (both failed)
+- **Test Framework**: vitest v3.2.4
+- **Test Counts**: 15 total tests (12 failed, 3 passed)
+- **Failed Test Files**: 4 out of 4 test files failed
+- **Error Count**: 1 unhandled error in both runs
+
+## Identical Failures
+Both runs experienced the exact same set of failures:
+
+### Failed Suites (2):
+1. **Editor.spec.ts**: JSX syntax error - "Expected '>' but found '/'"
+2. **userWorker.spec.ts**: Monaco-editor package resolution failure
+
+### Failed Individual Tests (12):
+All 12 failed tests are identical in both runs, including:
+- 9 main.spec.ts tests failing with "window is not defined" error
+- 2 vite-env.d.spec.ts tests failing with import.meta property assertions
+- 1 main.spec.ts test failing with spy assertion
+
+### Passing Tests (3):
+- vite-env.d.spec.ts: "should provide import.meta.env with Vite environment variables"
+- vite-env.d.spec.ts: "should provide import.meta.hot for HMR functionality" 
+- vite-env.d.spec.ts: "should have correct TypeScript types for Vite client globals"
+
+## Performance Differences
+The only measurable differences between the two runs are timing-related:
+
+### Total Duration:
+- **Pre-upgrade**: 8.20s
+- **Post-upgrade**: 3.87s
+- **Improvement**: 52.8% faster
+
+### Detailed Timing Breakdown:
+| Phase | Pre-upgrade | Post-upgrade | Change |
+|-------|-------------|--------------|--------|
+| Transform | 3.51s | 694ms | -80.2% |
+| Collect | 709ms | 178ms | -74.9% |
+| Tests | 5.76s | 3.03s | -47.4% |
+| Prepare | 5.69s | 797ms | -86.0% |
+
+### Individual Test Timing:
+Notable improvement in the slowest test:
+- "should import jsx from react/jsx-runtime correctly": 4852ms → 2085ms (-57.0%)
+
+## Error Analysis
+The errors are functionally identical in both runs:
+- **Root Cause**: Browser environment dependencies (window object) not available in test environment
+- **Monaco Editor Issue**: Package resolution problems remain unchanged
+- **JSX Syntax Error**: Same syntax issue in Editor.spec.ts persists
+
+## Conclusion
+The upgrade appears to have been **performance-focused** rather than **functionality-focused**. While all the same tests failed for identical reasons, the test execution became significantly faster, suggesting improvements in the build/test pipeline efficiency without addressing the underlying test environment configuration issues.
